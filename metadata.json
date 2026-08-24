@@ -1,0 +1,6 @@
+{
+  "name": "Rafa Drops",
+  "description": "E-commerce premium streetwear com vitrine em tempo real, painel administrativo, PDV e checkout WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "category": {
+      "title": "Category",
+      "description": "Categorias e departamentos do catálogo",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nome da categoria" },
+        "description": { "type": "string", "description": "Descrição da categoria" },
+        "type": { "type": "string", "description": "Tipo de departamento (clothing, shoes, accessories)" },
+        "order": { "type": "number", "description": "Ordem de exibição" },
+        "active": { "type": "boolean", "description": "Se a categoria está ativa" }
+      },
+      "required": ["name", "active"]
+    },
+    "product": {
+      "title": "Product",
+      "description": "Catalogo de produtos de luxo e streetwear",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nome do produto" },
+        "description": { "type": "string", "description": "Descrição técnica e detalhes do produto" },
+        "price": { "type": "number", "description": "Preço normal em BRL" },
+        "promoPrice": { "type": "number", "description": "Preço promocional opcional em BRL" },
+        "category": { "type": "string", "description": "Categoria da peça" },
+        "stock": { "type": "number", "description": "Quantidade em estoque" },
+        "active": { "type": "boolean", "description": "Se está visível na vitrine" },
+        "featured": { "type": "boolean", "description": "Se tem destaque na vitrine" },
+        "images": { "type": "array", "description": "Lista de URLs das imagens" },
+        "sizes": { "type": "array", "description": "Tamanhos disponíveis (ex: P, M, G, GG)" },
+        "badge": { "type": "string", "description": "Selo de destaque promocional" }
+      },
+      "required": ["name", "price", "category", "stock", "active"]
+    },
+    "banner": {
+      "title": "Banner",
+      "description": "Banners rotativos do Hero Carousel",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Título principal do banner" },
+        "subtitle": { "type": "string", "description": "Subtítulo explicativo" },
+        "imageUrl": { "type": "string", "description": "URL da imagem de fundo" },
+        "ctaText": { "type": "string", "description": "Texto do botão de ação" },
+        "ctaLink": { "type": "string", "description": "Link ou âncora de destino" },
+        "order": { "type": "number", "description": "Ordem de exibição" },
+        "active": { "type": "boolean", "description": "Se o banner está ativo" }
+      },
+      "required": ["title", "imageUrl", "active"]
+    },
+    "coupon": {
+      "title": "Coupon",
+      "description": "Cupons de desconto para clientes",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Código do cupom em maiúsculas" },
+        "type": { "type": "string", "description": "Tipo de desconto (percentage ou fixed)" },
+        "value": { "type": "number", "description": "Valor percentual ou fixo do desconto" },
+        "minOrderValue": { "type": "number", "description": "Valor mínimo do pedido para aplicar" },
+        "maxUses": { "type": "number", "description": "Limite máximo de usos" },
+        "usedCount": { "type": "number", "description": "Total de utilizações" },
+        "active": { "type": "boolean", "description": "Status do cupom" }
+      },
+      "required": ["code", "type", "value", "active"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Configurações gerais e dados de contato da loja",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "description": "Nome comercial da loja" },
+        "slogan": { "type": "string", "description": "Slogan de marca" },
+        "email": { "type": "string", "description": "E-mail de suporte" },
+        "phone": { "type": "string", "description": "Telefone de contato" },
+        "whatsapp": { "type": "string", "description": "Número do WhatsApp com DDD" },
+        "instagram": { "type": "string", "description": "Perfil do Instagram" },
+        "tiktok": { "type": "string", "description": "Perfil do TikTok" },
+        "facebook": { "type": "string", "description": "Perfil do Facebook" },
+        "youtube": { "type": "string", "description": "Canal do YouTube" },
+        "address": { "type": "string", "description": "Endereço físico" },
+        "freeShippingThreshold": { "type": "number", "description": "Valor mínimo para frete grátis" },
+        "defaultWhatsappMessage": { "type": "string", "description": "Mensagem padrão do carrinho" },
+        "bannerAnnouncement": { "type": "string", "description": "Texto do banner superior" }
+      }
+    },
+    "order": {
+      "title": "Order",
+      "description": "Pedidos realizados pelos clientes para WhatsApp",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "description": "Número único do pedido" },
+        "customer": { "type": "object", "description": "Dados do comprador (nome, telefone, endereço)" },
+        "items": { "type": "array", "description": "Lista de itens comprados" },
+        "total": { "type": "number", "description": "Valor total final" },
+        "status": { "type": "string", "description": "Status operacional do pedido" }
+      },
+      "required": ["orderNumber", "customer", "items", "total", "status"]
+    },
+    "posSale": {
+      "title": "POSSale",
+      "description": "Vendas registradas no Ponto de Venda (PDV)",
+      "type": "object",
+      "properties": {
+        "saleNumber": { "type": "string", "description": "Identificador da venda PDV" },
+        "items": { "type": "array", "description": "Produtos vendidos" },
+        "total": { "type": "number", "description": "Valor total da venda" },
+        "paymentMethod": { "type": "string", "description": "Forma de pagamento utilizada" }
+      },
+      "required": ["saleNumber", "items", "total", "paymentMethod"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": "category",
+      "description": "Categorias e departamentos do catalogo para vitrine e gestao admin"
+    },
+    "/products/{productId}": {
+      "schema": "product",
+      "description": "Catalogo de produtos acessivel para vitrine publica e gerenciamento admin"
+    },
+    "/banners/{bannerId}": {
+      "schema": "banner",
+      "description": "Banners rotativos do Hero Carousel"
+    },
+    "/coupons/{couponId}": {
+      "schema": "coupon",
+      "description": "Cupons de desconto para aplicacao no checkout e gerenciamento admin"
+    },
+    "/settings/{settingId}": {
+      "schema": "settings",
+      "description": "Configurações institucionais e canais de contato"
+    },
+    "/orders/{orderId}": {
+      "schema": "order",
+      "description": "Pedidos recebidos - somente leitura para administradores autenticados"
+    },
+    "/pos_sales/{saleId}": {
+      "schema": "posSale",
+      "description": "Vendas do ponto de venda fisico - somente administradores autenticados"
+    }
+  }
+}
